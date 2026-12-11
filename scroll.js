@@ -247,6 +247,7 @@ const roleSkills = {
       { id: 'sql',             key: true  },
       { id: 'dwh',             key: true  },
       { id: 'governance',      key: true  },
+      { id: 'pulumi',          key: true  },
       { id: 'mcp',             key: true,  start: new Date(2026, 3) },  // Apr 2026
       { id: 'llm',             key: false },
       { id: 'agents',          key: false, months: 6 },
@@ -259,7 +260,6 @@ const roleSkills = {
       { id: 'cicd',            key: false },
       { id: 'agile',           key: false },
       { id: 'jira',            key: false },
-      { id: 'pulumi',          key: false },
       { id: 'lambda',          key: false },
       { id: 's3',              key: false },
       { id: 'stepfunctions',   key: false },
@@ -1430,7 +1430,7 @@ function travelIn(zone, next = false) {
   ];
   const PROJECTS = [
     { name: 'projects.mcp.title.main',    sub: 'projects.mcp.title.sub' },
-    { name: 'projects.etl.title.main',    sub: 'projects.etl.title.sub' },
+    { name: 'projects.datalake.title.main', sub: 'projects.datalake.title.sub' },
     { name: 'projects.copill.title.main', sub: 'projects.copill.title.sub' },
     { name: 'projects.swarm.title.main',  sub: 'projects.swarm.title.sub' },
   ];

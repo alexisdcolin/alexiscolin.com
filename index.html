@@ -289,13 +289,13 @@
             </div>
             <p class="xp-meta xp-meta--when"><span><span data-i18n="exp.laps.start">Févr. 2024</span> – <span data-i18n="exp.laps.end">Aujourd'hui</span></span><span data-i18n="cv.laps.duration"></span></p>
           </header>
-          <p class="xp-ctx" data-i18n="exp.laps.desc">Conception et mise en place de toute l'infrastructure de données de Laps, réseau e&#8209;commerce de matériel de golf, et participation à son système automatisé de gestion des prix d'achat et de vente.</p>
+          <p class="xp-ctx" data-i18n="exp.laps.desc">Pilotage de la conception et de la mise en place de toute l'infrastructure de données de Laps, réseau e&#8209;commerce de matériel de golf&nbsp;: architecture, choix des outils et mise en production d'une plateforme data lake sur AWS. Participation au système automatisé de gestion des prix d'achat et de vente.</p>
           <p class="label" data-i18n="exp.did">Ce que j'ai fait</p>
           <ul class="xp-list">
-            <li data-i18n="exp.laps.li1">Mise en place de flux de données Python serverless sur AWS depuis les ERP et les plateformes marketing</li>
-            <li data-i18n="exp.laps.li2">Conception d'un data lake qui centralise et historise toutes les données brutes</li>
-            <li data-i18n="exp.laps.li3">Industrialisation des transformations avec dbt et Dagster, testées pour garantir des données fiables</li>
-            <li data-i18n="exp.laps.li4">Modélisation de l'entrepôt de données, source de vérité unique pour toutes les équipes</li>
+            <li data-i18n="exp.laps.li1">Conception d'un data lake qui centralise et historise toutes les données brutes</li>
+            <li data-i18n="exp.laps.li2">Industrialisation des transformations avec dbt et Dagster, testées pour garantir des données fiables</li>
+            <li data-i18n="exp.laps.li3">Modélisation de l'entrepôt de données, source de vérité unique pour toutes les équipes</li>
+            <li data-i18n="exp.laps.li4">Automatisation des déploiements sur AWS, en infrastructure as code avec Pulumi</li>
             <li data-i18n="exp.laps.li5">Développement d'un serveur MCP en Python qui permet aux agents IA d'interroger l'entrepôt en toute sécurité</li>
           </ul>
           <p class="label" data-i18n="exp.skills.key">Compétences clés</p>
@@ -498,14 +498,15 @@
           <p class="project-private"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="projects.private">Code privé</span></p>
         </article>
 
-        <article class="tile project-card reveal" id="project-etl">
+        <!-- Built for Laps — proprietary code -->
+        <article class="tile project-card reveal" id="project-datalake">
           <span class="contract-badge contract-badge--pro" data-i18n="projects.badge.pro">Professionnel</span>
-          <h3 data-i18n="projects.etl.title.main">AWS Lambda ETL</h3>
-          <p class="project-card__sub" data-i18n="projects.etl.title.sub">Framework de pipelines serverless</p>
-          <p class="project-card__meta" data-i18n="projects.etl.meta">Laps · Juin – Sept. 2025 · 4 mois</p>
-          <p class="project-card__desc" data-i18n="projects.etl.desc">Développement d'un framework ETL serverless sur AWS Lambda, permettant la création de pipelines modulaires, évolutifs et économiques pour l'automatisation des flux de données.</p>
-          <ul class="key-skills"><li data-skill="aws"><span>AWS Lambda</span></li><li data-skill="python"><span>Python</span></li><li data-skill="etl"><span>ETL/ELT</span></li></ul>
-          <a class="gh-link" href="https://github.com/alexisdcolin/AWS-Lambda-ETL" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#icon-github"/></svg><span data-i18n="projects.github.label">Voir sur GitHub</span><svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          <h3 data-i18n="projects.datalake.title.main">Data Lake Platform</h3>
+          <p class="project-card__sub" data-i18n="projects.datalake.title.sub">Infrastructure de données de bout en bout</p>
+          <p class="project-card__meta" data-i18n="projects.datalake.meta">Laps · Août – Déc. 2026 · 5 mois</p>
+          <p class="project-card__desc" data-i18n="projects.datalake.desc">Conception et mise en production de la plateforme de données de Laps&nbsp;: un data lake qui historise chaque source, des modèles dbt testés et orchestrés par Dagster, une infrastructure AWS codée avec Pulumi.</p>
+          <ul class="key-skills"><li data-skill="python"><span>Python</span></li><li data-skill="dbt"><span>dbt</span></li><li data-skill="dagster"><span>Dagster</span></li><li data-skill="duckdb"><span>DuckDB</span></li><li data-skill="pulumi"><span>Pulumi</span></li></ul>
+          <p class="project-private"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="projects.private">Code privé</span></p>
         </article>
 
         <article class="tile project-academic reveal">
@@ -678,8 +679,8 @@
   <!-- Intentional load order: i18n.js must come before scroll.js
        (scroll.js depends on `translations` and `currentLang` defined in i18n.js)
        Do not add async/defer to these two scripts. -->
-  <script src="i18n.js?v=91"></script>
+  <script src="i18n.js?v=94"></script>
   <script src="skills-data.js?v=16"></script>
-  <script src="scroll.js?v=84"></script>
+  <script src="scroll.js?v=85"></script>
 </body>
 </html>
