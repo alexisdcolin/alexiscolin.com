@@ -81,7 +81,7 @@ const translations = {
     // About
     'about.title':    'À propos',
     'about.label': 'Mon métier',
-    'about.p1': 'Concrètement\u00a0: collecter les sources, les réunir dans un data lake, automatiser les pipelines et modéliser l\'entrepôt avec les équipes métier. Et désormais, brancher les agents IA sur ces données sans jamais exposer d\'information sensible.',
+    'about.p1': 'Concrètement\u00a0: collecter les sources, les centraliser, automatiser les pipelines et modéliser l\'entrepôt avec les équipes métier. Et désormais, brancher les agents IA sur ces données sans jamais exposer d\'information sensible.',
     'about.p2': 'Du conseil à l\'entreprise, dans la santé, le transport, le logement social et l\'e\u2011commerce. Ce qui ne change pas\u00a0: travailler au plus près des métiers pour transformer des données brutes en décisions.',
     'about.drives.title': 'Ce qui m\'anime',
     'about.drives.1': 'Des plateformes pensées comme un tout, pas brique par brique',
@@ -352,7 +352,7 @@ const translations = {
     // About
     'about.title':    'About',
     'about.label': 'What I do',
-    'about.p1': 'In practice: pulling in the sources, bringing them together in a data lake, automating the pipelines and modeling the warehouse with business teams. And now, plugging AI agents into that data without ever exposing sensitive information.',
+    'about.p1': 'In practice: pulling in the sources, centralizing them, automating the pipelines and modeling the warehouse with business teams. And now, plugging AI agents into that data without ever exposing sensitive information.',
     'about.p2': 'From consulting to in-house roles, across healthcare, transportation, social housing and e\u2011commerce. What hasn\'t changed: working closely with business teams to turn raw data into decisions.',
     'about.drives.title': 'What drives me',
     'about.drives.1': 'Platforms designed as a whole, not piece by piece',
