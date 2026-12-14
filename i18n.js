@@ -14,7 +14,9 @@ const plainClick = e => !(e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.
 
 // ─── Dynamic duration for current job ────────────────────────────────────────
 const CURRENT_JOB_START = new Date(2024, 1); // February 2024
-const currentJobMonths = () => monthsBetween(CURRENT_JOB_START, new Date());
+// The current month counts, as LinkedIn counts it and as the CV counts both
+// ends of a past role (Jan. – Dec. 2023 makes one year)
+const currentJobMonths = () => monthsBetween(CURRENT_JOB_START, new Date()) + 1;
 
 function currentJobDuration(lang) {
   const total  = currentJobMonths();
