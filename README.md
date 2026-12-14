@@ -30,7 +30,7 @@ Vanilla HTML / CSS / JavaScript — no framework, no build step.
 - **Dark mode** — system preference + manual override, persisted in `localStorage`
 - **Fonts** — Space Mono for headings, labels and figures, Space Grotesk for body copy, both self-hosted
 - **Logo** — a dot-matrix A, inline in the header: the unlit dots are the page's background dots, the lit ones darken towards the apex and light up row by row on hover. `favicon.svg` is its 3×3 version, with a dark-mode palette
-- **Hero** — name, title and city on three lines sized on their column, the pitch under it with a marker drawn on its key words, and the data stack as a timeline beside it
+- **Hero** — as tall as the screen under the top bar: name, title and city on three lines sized on the page's width (four on a phone, broken after « développeur »; Paris then Lyon roll through before the city lands), the pitch under it with its two key words marked, then the buttons (one row on a phone, the address as an envelope); with a mouse, a small chevron at its foot invites to scroll and leaves once the page does
 - **Navigation** — always-visible top bar whose pill slides to the active section; a bottom tab bar on phones
 - **Responsive** — mobile-first, tested down to 320px
 - **Skills** — category tiles rendered from `skills-data.js`, with proficiency meters and usage duration; clicking a skill highlights the roles that used it. Soft skills sit in their own tile, each backed by the experience that shows it

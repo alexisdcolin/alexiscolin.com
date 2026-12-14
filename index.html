@@ -64,7 +64,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
   <link rel="manifest" href="assets/site.webmanifest" />
-  <link rel="stylesheet" href="style.css?v=93" />
+  <link rel="stylesheet" href="style.css?v=94" />
   <script>
     (function(){
       document.documentElement.classList.add('js');
@@ -151,8 +151,8 @@
 
   <!-- ═══════════ HERO ═══════════ -->
   <section class="hero" id="top" aria-labelledby="heroName">
-    <div class="hero__statement" data-anim style="--i:0">
-      <h1 id="heroName"><span class="hero__line"><span class="hero__name">Alexis Colin</span>,</span> <span class="hero__line" data-i18n="hero.title">développeur data &amp; IA</span> <span class="hero__line"><span data-i18n="hero.city.prep">à</span> <span class="hero__city"><!-- Paris, Lyon, then a copy of the city roll through letter by letter (style.css) -->
+    <div class="hero__statement">
+      <h1 id="heroName"><span class="hero__line"><span class="hero__name">Alexis Colin</span>,</span> <span class="hero__line" data-i18n="hero.title">développeur data&nbsp;&amp;&nbsp;IA</span> <span class="hero__line"><span data-i18n="hero.city.prep">à</span> <span class="hero__city"><!-- Paris, Lyon, then a copy of the city roll through letter by letter (style.css) -->
         <span class="hero__roll hero__roll--paris" aria-hidden="true"><i style="--i:0" data-c="P"></i><i style="--i:1" data-c="a"></i><i style="--i:2" data-c="r"></i><i style="--i:3" data-c="i"></i><i style="--i:4" data-c="s"></i></span>
         <span class="hero__roll hero__roll--lyon" aria-hidden="true"><i style="--i:0" data-c="L"></i><i style="--i:1" data-c="y"></i><i style="--i:2" data-c="o"></i><i style="--i:3" data-c="n"></i></span>
         <span class="hero__roll hero__roll--city" aria-hidden="true"><i style="--i:0" data-c="M"></i><i style="--i:1" data-c="o"></i><i style="--i:2" data-c="n"></i><i style="--i:3" data-c="t"></i><i style="--i:4" data-c="r"></i><i style="--i:5" data-c="é" data-en="e"></i><i style="--i:6" data-c="a"></i><i style="--i:7" data-c="l"></i></span>
@@ -160,29 +160,18 @@
       <p data-i18n-rich="hero.pitch">Je conçois des infrastructures de données <strong>fiables</strong>&nbsp;et&nbsp;<strong>gouvernées</strong>, de leur source jusqu'aux agents IA.</p>
     </div>
 
-    <!-- The stack beside the statement, as tall as it and the buttons; governance runs along all of it -->
-    <div class="stack-wrap" data-anim style="--i:1">
-      <p class="gov" title="tests, accès, masquage, audit — à chaque étape" data-i18n="hero.gov" data-i18n-title="hero.gov.desc">Qualité &amp; gouvernance</p>
-      <span id="stackLabel" hidden data-i18n="hero.stack.aria">Ma stack, de la source à l'IA</span>
-      <ol class="stack" aria-labelledby="stackLabel">
-        <li class="step" style="--n:0"><span class="step__n">01</span><span class="step__t">Ingestion</span><span class="step__d" data-i18n="hero.stack.d1">Collecter chaque source</span></li>
-        <li class="step" style="--n:1"><span class="step__n">02</span><span class="step__t" data-i18n="hero.stack.store">Stockage</span><span class="step__d" data-i18n="hero.stack.d2">Centraliser les données</span></li>
-        <li class="step" style="--n:2"><span class="step__n">03</span><span class="step__t">Transformation</span><span class="step__d" data-i18n="hero.stack.d3">Nettoyer et modéliser</span></li>
-        <li class="step" style="--n:3"><span class="step__n">04</span><span class="step__t">Orchestration</span><span class="step__d" data-i18n="hero.stack.d4">Automatiser les flux</span></li>
-        <li class="step" style="--n:4"><span class="step__n">05</span><span class="step__t" data-i18n="hero.stack.serve">Publication</span><span class="step__d" data-i18n="hero.stack.d5">Servir une source de vérité</span></li>
-        <li class="step is-hl" style="--n:5"><span class="step__n">06</span><span class="step__t" data-i18n="hero.stack.ai">IA</span><span class="step__d" data-i18n="hero.stack.d6">Ouvrir les données aux agents</span></li>
-      </ol>
-    </div>
-
-    <div class="hero__actions" data-anim style="--i:2">
+    <div class="hero__actions">
       <a href="/cv" class="btn btn--accent" data-cv-link>
         <svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>
         <span data-i18n="links.cv">Voir le CV</span>
       </a>
-      <a href="mailto:contact@alexiscolin.com" class="btn hero__mail"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>contact@alexiscolin.com</a>
+      <a href="mailto:contact@alexiscolin.com" class="btn hero__mail"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="hero__mail-t">contact@alexiscolin.com</span></a>
       <a href="https://www.linkedin.com/in/alexisdcolin" target="_blank" rel="noopener" class="btn btn--icon" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#icon-linkedin"/></svg></a>
       <a href="https://github.com/alexisdcolin" target="_blank" rel="noopener" class="btn btn--icon" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#icon-github"/></svg></a>
     </div>
+
+    <!-- With a mouse, a chevron says the page goes on; leaves once it scrolls (style.css) -->
+    <a href="#about" class="hero__scroll" aria-label="Faire défiler jusqu'à «&nbsp;À propos&nbsp;»" data-i18n-aria="hero.scroll"><svg class="hero__chevron" viewBox="0 0 17 9.5" aria-hidden="true"><path d="M.75 .75 8.5 8.5 16.25 .75"/></svg></a>
   </section>
 
   <main id="main" tabindex="-1">

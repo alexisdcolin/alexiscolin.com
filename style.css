@@ -109,6 +109,7 @@
   --mono:      'Space Mono', 'Courier New', monospace;
   --sans:      'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --max-w:     1080px;
+  --topbar-h:  68px;   /* the top bar's height: the hero fills the screen under it */
 
   /* Colourise filter applied to monochrome skill icons, and the other theme's
      one for the inverted tile. A filter chain isn't a colour, so light-dark()
@@ -420,36 +421,23 @@ main[tabindex="-1"]:focus { outline: none; }
 .btn--icon .ico { width: 17px; height: 17px; }
 
 /* ═══════════════════════════════════════════
-   HERO — who (three lines) and what (the pitch); the stack beside them,
-   under the buttons on phones
+   HERO — who on three lines, what in one sentence, the buttons. As tall as
+   the screen under the top bar: About only shows once the page scrolls.
 ═══════════════════════════════════════════ */
 .hero {
+  position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 64px 20px 0;
+  padding: 24px 20px 64px; /* more room below: the block sits a little above the middle */
   display: grid;
-  /* The stack's column is wide and its content sits on the left, so the gap
-     to the text stays short while the title keeps its size */
-  grid-template-columns: minmax(0, 1fr) clamp(190px, 24vw, 300px);
-  grid-template-areas:
-    "statement stack"
-    "actions   stack";
-  column-gap: 40px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "statement" "actions";
+  align-content: center;
+  min-height: calc(100vh - var(--topbar-h));
+  min-height: calc(100svh - var(--topbar-h)); /* the screen with the browser's bars shown */
 }
 
-/* Hero entrance animation */
-[data-anim] {
-  opacity: 0;
-  transform: translateY(16px);
-  animation: heroFadeUp .45s ease-out forwards;
-  animation-delay: calc(var(--i, 0) * 90ms + 60ms);
-}
-
-@keyframes heroFadeUp {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Who on three lines — name, title, city — then what, smaller, under a rule */
+/* Who on three lines — name, title, city — then what, smaller */
 .hero__statement {
   grid-area: statement;
   container-type: inline-size; /* the type below is sized on this column */
@@ -457,14 +445,20 @@ main[tabindex="-1"]:focus { outline: none; }
   font-weight: 500;
   text-wrap: balance;
 }
-/* The longest line ("développeur data & IA", 10em) fills about 90 % of the column */
+/* The longest line ("développeur data & IA", 10em) fills about 90 % of the width */
 .hero__statement h1 {
   font: inherit;
-  font-size: clamp(26px, 9cqi, 64px);
+  font-size: clamp(26px, 9cqi, 96px);
   line-height: 1.1;
   letter-spacing: -.025em;
 }
 .hero__line { display: block; }
+/* Phones: the title on four lines, half as big again. "data & IA" is held
+   together (i18n.js), so the title breaks after "développeur"; the name
+   (6.55em), now the longest line, fills about 88 % of the width */
+@media (max-width: 599.98px) {
+  .hero__statement h1 { font-size: clamp(26px, 13.5cqi, 64px); }
+}
 /* Space Mono's word space is .6em: brought back in line with the other lines */
 .hero__name { font-family: var(--mono); font-weight: 700; letter-spacing: -.06em; word-spacing: -.32em; }
 /* The city: accent colour, and a warm sweep on hover */
@@ -531,40 +525,23 @@ main[tabindex="-1"]:focus { outline: none; }
   .hero__dot { animation: none; }
 }
 .hero__statement p {
-  max-width: 27em;
-  margin-top: .8em;
-  font-size: clamp(18px, 3.4cqi, 26px);
+  max-width: 30em;
+  margin-top: 32px;
+  font-size: clamp(18px, 3.4cqi, 28px);
   line-height: 1.45;
   letter-spacing: -.01em;
   color: var(--text-2);
 }
-.hero__statement p::before {
-  content: '';
-  display: block;
-  width: 44px;
-  height: 3px;
-  margin-bottom: .9em;
-  border-radius: 2px;
-  background: var(--accent);
-}
-/* The key words: a marker stroke drawn in once the hero is in, one after the
-   other. A new sentence after a language switch draws them again. */
+/* The key words: a marker stroke under each, there from the start */
 .hero__statement p strong {
   margin: 0 -.08em;
   padding: 0 .08em;
   border-radius: .35em .12em .4em .15em;
   font-weight: inherit;
   color: var(--text);
-  background: linear-gradient(100deg, transparent .03em, color-mix(in srgb, var(--accent) 34%, transparent) .12em, color-mix(in srgb, var(--accent) 26%, transparent) calc(100% - .14em), transparent calc(100% - .02em)) no-repeat 0 90% / 0% 50%;
+  background: linear-gradient(100deg, transparent .03em, color-mix(in srgb, var(--accent) 34%, transparent) .12em, color-mix(in srgb, var(--accent) 26%, transparent) calc(100% - .14em), transparent calc(100% - .02em)) no-repeat 0 90% / 100% 50%;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  animation: heroMark .55s cubic-bezier(.65, .05, .3, 1) 1.55s forwards; /* once the city has landed */
-}
-.hero__statement p strong:nth-of-type(2) { animation-delay: 2.05s; }
-@keyframes heroMark { to { background-size: 100% 50%; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__statement p strong { animation: none; background-size: 100% 50%; }
 }
 
 .hero__actions {
@@ -572,108 +549,61 @@ main[tabindex="-1"]:focus { outline: none; }
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 36px;
+  margin-top: 40px;
 }
-/* Phones, and the narrowest two-column hero (where GitHub alone would wrap):
-   the CV and both icons share the first row, the address takes the second */
-@media (max-width: 599.98px), (min-width: 768px) and (max-width: 799.98px) {
-  .hero__mail { order: 1; }
-}
-
-/* On a phone both rows stopped a good 100px short of the statement above them,
-   so the address takes the full width and the CV stretches out to the icons */
+/* Phones: one row. The address becomes an envelope, its text still read out
+   (as .sr-only), and the CV stretches out to the three icons */
 @media (max-width: 599.98px) {
-  .hero__mail { flex: 1 0 100%; }
+  .hero__mail { width: 44px; padding: 0; }
+  .hero__mail-t {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
   .hero__actions [data-cv-link] { flex: 1 1 auto; }
 }
 
-/* ── The stack: as tall as the statement and the buttons, the steps spread along the rail ── */
-.stack-wrap {
-  grid-area: stack;
-  position: relative;
-  display: flex;
-  padding: 2px 0 2px 34px;
+/* With a mouse or a trackpad, a chevron at the foot of the hero says the page
+   goes on, sinking by a few pixels; it leaves as soon as the page scrolls.
+   Touch screens scroll by reflex, and a phone's tab bar already shows more. */
+.hero__scroll { display: none; }
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .hero { padding-bottom: 96px; } /* room for the chevron under the buttons */
+  .hero__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    display: block;
+    padding: 12px;
+    /* The text, half see-through: shows, without pulling the eye (3.2:1 on
+       the page in light, 3.9:1 in dark) */
+    color: color-mix(in srgb, var(--text) 50%, transparent);
+    transform: translateX(-50%);
+    transition: opacity .3s ease, visibility .3s, color .2s ease;
+  }
+  .hero__scroll:hover { color: var(--accent-text); }
+  .topbar.is-stuck ~ #pageWrap .hero__scroll { opacity: 0; visibility: hidden; }
 }
-
-/* The rail: governance runs the whole length of the stack, fading in above
-   the first step and out below the last */
-.stack-wrap::before {
-  content: '';
-  position: absolute;
-  top: -22px;
-  bottom: -22px;
-  left: 22px;
-  width: 2px;
-  border-radius: 1px;
-  background: linear-gradient(transparent, color-mix(in srgb, var(--accent) 70%, transparent) 40px calc(100% - 40px), transparent);
-  transform-origin: top;
-  animation: railDown .9s ease-out .35s both;
+/* It shows once the city has landed, so as not to pull the eye from it, then
+   sinks and rises, slowly. A stroke, not a border: a 1.5 px border is drawn
+   1 px wide on a screen that isn't high-density */
+.hero__chevron {
+  display: block;
+  width: 17px;
+  height: 9.5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: cueIn .6s ease 1.8s backwards, cueSink 2.4s ease-in-out 2.4s infinite;
 }
-@keyframes railDown { from { transform: scaleY(0); } }
-
-.gov {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  writing-mode: vertical-rl;
-  transform: translateY(-50%) rotate(180deg);
-  font: 700 12px/1 var(--mono);
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--accent-text);
-  cursor: default;
-}
-
-.stack {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-/* Number, then the name over a one-line caption */
-.step {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: 10px;
-  font-size: 14px;
-  opacity: 0;
-  animation: stepIn .45s ease-out forwards;
-  animation-delay: calc(.5s + var(--n) * .1s);
-}
-@keyframes stepIn {
-  from { opacity: 0; transform: translateX(-4px); }
-  to   { opacity: 1; transform: none; }
-}
-
-/* A dot on the rail and a dashed tick to the step */
-.step::before {
-  content: '';
-  position: absolute;
-  top: .68em;
-  left: -9px;
-  width: 6px;
-  border-top: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent);
-}
-.step::after {
-  content: '';
-  position: absolute;
-  top: calc(.68em - 3px);
-  left: -14.5px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.step.is-hl::after { box-shadow: 0 0 0 3px var(--accent-soft); }
-
-.step__n { font: 400 12px/1.3 var(--mono); color: var(--accent-text); }
-.step__t { font: 700 16px/1.3 var(--mono); letter-spacing: -.01em; }
-.step__d { grid-column: 2; margin-top: 2px; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
-.step.is-hl .step__t { color: var(--accent-text); }
+@keyframes cueIn { from { opacity: 0; } }
+@keyframes cueSink { 50% { translate: 0 4px; } }
 
 /* ═══════════════════════════════════════════
    SECTIONS & TILES
@@ -2282,6 +2212,7 @@ html.travel-open { overflow: hidden; }
   .topbar { position: relative; }
   .topbar::before { display: none; }
   .topbar__in { min-height: 60px; padding: 12px 16px; }
+  :root { --topbar-h: 60px; }
 
   .site-nav {
     position: fixed;
@@ -2320,62 +2251,11 @@ html.travel-open { overflow: hidden; }
 
   #pageWrap { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 
+  /* The hero fills the screen between the top bar and the tab bar */
   .hero {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "statement" "stack" "actions";
-    padding-top: 24px;
+    padding-top: 16px;
+    padding-bottom: calc(84px + 24px + env(safe-area-inset-bottom));
   }
-  /* The stack lies down between the sentence and the buttons: one line, the
-     names above and below it in turn so the six of them fit across a phone.
-     The line gives the order, so the numbers go; governance, which runs along
-     every step, is centred under it rather than heading it. */
-  .stack-wrap { display: flex; flex-direction: column; margin-top: 30px; padding: 0; }
-  .stack-wrap::before { display: none; }
-  .gov {
-    position: static;
-    order: 1;
-    display: block;
-    margin-top: 12px;
-    writing-mode: horizontal-tb;
-    transform: none;
-    text-align: center;
-    color: var(--muted); /* grey here: the screen already holds plenty of terracotta */
-  }
-  .stack {
-    position: relative;
-    flex: none;
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    height: 58px;
-  }
-  .stack::before {
-    content: '';
-    position: absolute;
-    top: calc(50% - 1px);
-    left: 0;
-    right: 0;
-    height: 2px;
-    border-radius: 1px;
-    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 70%, transparent) calc(100% / 12) calc(100% - 100% / 12), transparent);
-  }
-  .step { display: block; height: 100%; font-size: 11px; }
-  .step::before { display: none; }
-  .step::after { top: calc(50% - 3.5px); left: calc(50% - 3.5px); }
-  .step__n { display: none; }
-  .step__t {
-    position: absolute;
-    left: 50%;
-    font-size: 11px;
-    white-space: nowrap;
-    transform: translateX(-50%);
-  }
-  /* Odd steps above the line, even ones below */
-  .step:nth-child(odd) .step__t  { bottom: calc(50% + 9px); }
-  .step:nth-child(even) .step__t { top: calc(50% + 9px); }
-  /* The first name is long and starts at the edge; the last one ("IA", "AI")
-     is short enough to sit centred on its dot like the rest */
-  .step:first-child .step__t { left: 0; transform: none; }
-  .step__d { display: none; }
 
   /* Positions: a row of tabs that scrolls, BIAL-R's clients under one line */
   .xp { grid-template-columns: minmax(0, 1fr); }
@@ -2437,7 +2317,7 @@ html.travel-open { overflow: hidden; }
 }
 
 @media (max-width: 599.98px) {
-  .hero__actions { margin-top: 44px; } /* clear of the stack and its caption above */
+  .hero__actions { margin-top: 32px; }
 
   .bento { grid-template-columns: minmax(0, 1fr); }
   .bento--about { grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "text" "drives" "misc"; }
@@ -2485,15 +2365,8 @@ html.travel-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
-  [data-anim] {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-
-  .stack-wrap::before,
-  .step,
-  .hero__city:hover { animation: none; opacity: 1; }
+  .hero__city:hover,
+  .hero__chevron { animation: none; }
 
   .js .reveal { transition: none; transform: none; }
   .site-nav__ind.is-ready { transition: none; }
@@ -2523,6 +2396,7 @@ html.travel-open { overflow: hidden; }
 
   .topbar,
   .hero__actions,
+  .hero__scroll,
   .drives__cta,
   .skills-legend,
   .footer-socials,
@@ -2536,8 +2410,6 @@ html.travel-open { overflow: hidden; }
   :root { color-scheme: light !important; --icon-filter: none !important; }
 
   /* Shown by animations, which print cancels */
-  [data-anim],
-  .step,
   .js .reveal { opacity: 1 !important; transform: none !important; }
 
   /* Every position prints, not just the open tab */
@@ -2556,6 +2428,8 @@ html.travel-open { overflow: hidden; }
 
   /* The city's hover gradient prints as a box behind the word: plain accent */
   .hero__city { background: none; }
+  /* As tall as the screen, the hero would leave most of a page blank */
+  .hero { min-height: 0; padding-bottom: 0; }
 
   /* The inverted tile turns back to dark ink on white */
   .project-card--feature { --bg: #111; --feature-bg: #fff; --feature-accent: var(--accent-text); --icon-filter: none; }
