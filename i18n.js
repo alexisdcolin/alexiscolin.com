@@ -122,7 +122,7 @@ const translations = {
     'exp.laps.role':    'Développeur Data & IA',
     'exp.laps.start':   'Févr. 2024',
     'exp.laps.end':     "Aujourd'hui",
-    'exp.laps.desc':    'Pilotage de la conception et de la mise en place de toute l\'infrastructure de données de Laps, réseau e\u2011commerce de matériel de golf\u00a0: architecture, choix des outils et mise en production d\'une plateforme data lake sur AWS. Participation au système automatisé de gestion des prix d\'achat et de vente.',
+    'exp.laps.desc':    'Responsable de l\'architecture, du choix des outils et de la mise en production de toute l\'infrastructure de données de Laps, réseau e\u2011commerce de matériel de golf\u00a0: une plateforme data lake sur AWS. Participation au système automatisé de gestion des prix d\'achat et de vente.',
     'exp.laps.li1':     'Conception d\'un data lake qui centralise et historise toutes les données brutes',
     'exp.laps.li2':     'Industrialisation des transformations avec dbt et Dagster, testées pour garantir des données fiables',
     'exp.laps.li3':     'Modélisation de l\'entrepôt de données, source de vérité unique pour toutes les équipes',
