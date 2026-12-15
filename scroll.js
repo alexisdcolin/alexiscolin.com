@@ -622,22 +622,12 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 setTimeout(() => { if (!revealSeen) revealAll(); }, 1500);
 window.addEventListener('beforeprint', revealAll);
 
-// ─── Top bar: glass background once the page scrolls ─────────────────────────
+// ─── Top bar: its ground and edge come in with the first 160px of scroll ─────
 const topbar = document.getElementById('topbar');
-if (topbar) onScroll(y => topbar.classList.toggle('is-stuck', y > 8));
-
-// Its CV button shows once the hero's has gone under it (.hero-cv-gone):
-// side by side on arrival, the two would say the same thing
-(() => {
-  const heroCv = document.querySelector('.hero__actions [data-cv-link]');
-  if (!heroCv || !window.IntersectionObserver) {
-    document.documentElement.classList.add('hero-cv-gone');
-    return;
-  }
-  new IntersectionObserver(([e]) => {
-    document.documentElement.classList.toggle('hero-cv-gone', !e.isIntersecting);
-  }, { rootMargin: '-68px 0px 0px 0px' }).observe(heroCv);
-})();
+if (topbar) onScroll(y => {
+  topbar.style.setProperty('--settled', Math.min(1, Math.max(0, y / 160)).toFixed(3));
+  topbar.classList.toggle('is-stuck', y > 8); // the hero's chevron leaves (style.css)
+});
 
 // ─── Active nav link + sliding indicator ──────────────────────────────────────
 // The active section is the last one whose top has crossed 40% of the viewport
@@ -653,14 +643,14 @@ if (topbar) onScroll(y => topbar.classList.toggle('is-stuck', y > 8));
   let clickedLink = null;
   let clickTimer = null;
 
+  // As wide as the label. Off, the line waits at the first one: it fades in
+  // there instead of sliding in from the edge of the menu
   function place() {
     if (!ind) return;
-    if (!current) { ind.classList.remove('is-on'); return; }
-    ind.style.setProperty('--x', current.offsetLeft + 'px');
-    ind.style.setProperty('--y', current.offsetTop + 'px');
-    ind.style.width = current.offsetWidth + 'px';
-    ind.style.height = current.offsetHeight + 'px';
-    ind.classList.add('is-on');
+    const lbl = (current || links[0]).querySelector('.lbl');
+    ind.style.setProperty('--x', lbl.offsetLeft + 'px');
+    ind.style.width = lbl.offsetWidth + 'px';
+    ind.classList.toggle('is-on', !!current);
   }
 
   function setActive(link) {

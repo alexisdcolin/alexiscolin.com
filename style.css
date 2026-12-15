@@ -136,7 +136,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 68px;   /* the sticky top bar's height */
+  scroll-padding-top: var(--topbar-h);   /* sticky: it would cover the section's top */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -205,13 +205,16 @@ main[tabindex="-1"]:focus { outline: none; }
 }
 
 /* ═══════════════════════════════════════════
-   TOP BAR — transparent over the hero, glass once the page scrolls
+   TOP BAR — plain text over the hero. Its ground and edge come in with the
+   first scroll, and a line slides along that edge to the section on screen
 ═══════════════════════════════════════════ */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 200;
 }
+/* 0 at the top of the page, 1 after 160px: scroll.js counts. Without JS, 1 */
+.js .topbar { --settled: 0; }
 
 /* The glass lives on a pseudo-element: a backdrop-filter on .topbar itself
    would become the containing block of the fixed mobile tab bar inside it */
@@ -220,21 +223,18 @@ main[tabindex="-1"]:focus { outline: none; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  opacity: 0;
-  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  opacity: var(--settled, 1);
+  background: color-mix(in srgb, var(--bg) 95%, transparent); /* any clearer, and the text falls under 4.5:1 over a dark tile */
   border-bottom: 1px solid var(--border);
   -webkit-backdrop-filter: blur(14px) saturate(1.3);
   backdrop-filter: blur(14px) saturate(1.3);
-  transition: opacity .25s ease;
 }
-
-.topbar.is-stuck::before { opacity: 1; }
 
 .topbar__in {
   max-width: var(--max-w);
-  min-height: 64px;
+  height: var(--topbar-h);
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 0 20px;
   /* The nav stands in the middle of the page, whatever sits on either side of
      it; short of room, the wider side takes what it needs */
   display: grid;
@@ -283,46 +283,47 @@ main[tabindex="-1"]:focus { outline: none; }
 .site-nav {
   position: relative;
   grid-column: 2;
-  display: flex;
-  gap: 2px;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-}
-
-.site-nav a {
-  position: relative;
-  z-index: 1;
+  align-self: stretch; /* as tall as the bar: the line slides along its edge */
   display: flex;
   align-items: center;
-  gap: 7px;
-  height: 34px;
-  padding: 0 13px;
-  border-radius: 999px;
-  font: 400 12px/1 var(--mono);
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--muted);
-  transition: color .25s ease;
 }
 
-.site-nav a:hover { color: var(--text); }
-.site-nav a[aria-current="true"] { color: #fff; }
-.site-nav .ico { width: 15px; height: 15px; }
-/* Sliding pill under the active link — positioned by scroll.js */
+/* Every item of the bar, links and controls alike */
+.site-nav a,
+.topbar__item {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px; /* the focus ring's shape */
+  background: none;
+  font: 400 12px/1 var(--mono);
+  letter-spacing: .05em;
+  white-space: nowrap;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .15s ease;
+}
+.site-nav a { padding: 0 13px; text-transform: uppercase; }
+.site-nav a[aria-current="true"] { color: var(--text); font-weight: 700; } /* Space Mono is as wide in bold */
+.topbar__cv { color: var(--accent-text); font-weight: 700; }
+/* A finger leaves no hover behind: the link it tapped would look current */
+@media (hover: hover) {
+  .site-nav a:hover,
+  .topbar__item:hover { color: var(--text); }
+}
+
+/* The line under the section on screen: scroll.js gives its place and width */
 .site-nav__ind {
   position: absolute;
   left: 0;
-  top: 0;
+  bottom: 0;
   width: 0;
-  height: 0;
-  border-radius: 999px;
-  background: var(--accent-btn);
+  height: 2px;
+  background: var(--accent);
   opacity: 0;
-  transform: translate(var(--x, 0), var(--y, 0));
+  transform: translateX(var(--x, 0));
 }
 .site-nav__ind.is-on { opacity: 1; }
 .site-nav__ind.is-ready {
@@ -334,45 +335,18 @@ main[tabindex="-1"]:focus { outline: none; }
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
+  margin-right: -9px; /* the theme icon itself on the content's edge */
 }
 
-/* The CV button waits until the hero's has scrolled under the bar (scroll.js
-   sets .hero-cv-gone); hidden, it keeps its room so nothing shifts */
-.js .topbar__cv {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .25s ease, visibility 0s .25s, background .15s ease, box-shadow .15s ease;
-}
-.js.hero-cv-gone .topbar__cv {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity .25s ease, background .15s ease, box-shadow .15s ease;
-}
-
-/* Shared look of the language and theme toggles */
-.pill {
-  display: flex;
-  align-items: center;
-  height: 32px;
-  padding: 0 11px;
-  border-radius: 20px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  cursor: pointer;
-  font: 400 12px/1 var(--mono);
-  transition: box-shadow .15s ease, color .15s ease;
-}
-.pill:hover { box-shadow: var(--shadow-lg); }
-
-.lang-toggle { gap: 6px; letter-spacing: 1px; }
+/* Both languages in the CV window, only the one to switch to in the bar */
 .lang-toggle [data-lang] { color: var(--muted); transition: color .15s; }
 .lang-toggle [data-lang].active { color: var(--text); font-weight: 700; }
 .lang-sep { color: var(--border-2); }
+.topbar .lang-toggle [data-lang] { color: inherit; }
+.topbar .lang-toggle .active { display: none; }
 
-.theme-toggle { width: 32px; justify-content: center; padding: 0; color: var(--muted); }
-.theme-toggle:hover { color: var(--text); }
+.theme-toggle { width: 34px; justify-content: center; padding: 0; }
 .theme-toggle svg { width: 15px; height: 15px; }
 .theme-toggle .icon-sun  { display: block; }
 .theme-toggle .icon-moon { display: none; }
@@ -2185,11 +2159,6 @@ html.travel-open { overflow: hidden; }
 /* ═══════════════════════════════════════════
    RESPONSIVE
 ═══════════════════════════════════════════ */
-@media (max-width: 1099.98px) {
-  .site-nav .ico,
-  .topbar__cv { display: none; }
-}
-
 @media (max-width: 899.98px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento--about {
@@ -2211,50 +2180,40 @@ html.travel-open { overflow: hidden; }
 
   .topbar { position: relative; }
   .topbar::before { display: none; }
-  .topbar__in { min-height: 60px; padding: 12px 16px; }
-  :root { --topbar-h: 60px; }
+  .topbar__in { padding: 0 16px; }
+  :root { --topbar-h: 60px; --tabbar-h: 50px; }
 
+  /* The same bar, the other way up: its edge on top, and the line along it */
   .site-nav {
     position: fixed;
-    left: 10px;
-    right: 10px;
-    bottom: calc(10px + env(safe-area-inset-bottom));
+    inset: auto 0 0;
     z-index: 250;
-    display: flex;
-    gap: 0;
-    margin: 0;
-    padding: 6px;
-    border-radius: 22px;
-    background: color-mix(in srgb, var(--card) 90%, transparent);
-    -webkit-backdrop-filter: blur(16px) saturate(1.4);
-    backdrop-filter: blur(16px) saturate(1.4);
-    box-shadow: 0 12px 32px -12px light-dark(rgba(0,0,0,.3), rgba(0,0,0,.8));
+    height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+    padding: 0 4px env(safe-area-inset-bottom);
+    border-top: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 95%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
   }
 
-  /* Each tab as wide as its label plus an equal share of what's left: the
-     section titles fit, down to 320px */
+  /* Each tab as wide as its label plus an equal share of what's left */
   .site-nav a {
     flex: 1 1 auto;
-    flex-direction: column;
     justify-content: center;
-    gap: 4px;
-    height: 54px;
-    padding: 0 2px;
-    border-radius: 16px;
-    font: 500 11px/1 var(--sans);
-    letter-spacing: 0;
-    text-transform: none;
+    height: 100%;
+    padding: 0;
+    font-size: clamp(11px, 2.8vw, 12px);
+    letter-spacing: 0; /* more room between the words than inside them */
   }
+  .site-nav a:focus-visible { outline-offset: -4px; border-radius: 12px; }
+  .site-nav__ind { top: -1px; bottom: auto; }
 
-  .site-nav .ico { display: block; width: 19px; height: 19px; }
-  .site-nav__ind { border-radius: 16px; }
-
-  #pageWrap { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  #pageWrap { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
 
   /* The hero fills the screen between the top bar and the tab bar */
   .hero {
     padding-top: 16px;
-    padding-bottom: calc(84px + 24px + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom));
   }
 
   /* Positions: a row of tabs that scrolls, BIAL-R's clients under one line */
@@ -2328,9 +2287,11 @@ html.travel-open { overflow: hidden; }
   .contact-form__row { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* The narrowest phones: tighter skill rows, so the names keep their letters */
+/* The narrowest phones: tighter skill rows, so the names keep their letters,
+   and smaller tabs, so the five section titles stay apart */
 @media (max-width: 359.98px) {
   .skill-row { gap: 6px; }
+  .site-nav a { font-size: 10px; }
 }
 
 /* iOS Safari zooms into any focused field under 16px: touch screens get 16px,
@@ -2343,8 +2304,8 @@ html.travel-open { overflow: hidden; }
 
   /* Small controls answer a finger on 44px without growing: a transparent
      area centred on each, larger than it only where it falls short */
-  :is(.pill, .btn--sm, .brand, .skill-filter-pill, .drives__cta, .gh-link, .footer-socials a, .footer__bottom a, .back-to-top, .terminal-cue) { position: relative; }
-  :is(.pill, .btn--sm, .brand, .skill-filter-pill, .drives__cta, .gh-link, .footer-socials a, .footer__bottom a, .back-to-top, .terminal-cue)::after {
+  :is(.topbar__item, .btn--sm, .brand, .skill-filter-pill, .drives__cta, .gh-link, .footer-socials a, .footer__bottom a, .back-to-top, .terminal-cue) { position: relative; }
+  :is(.topbar__item, .btn--sm, .brand, .skill-filter-pill, .drives__cta, .gh-link, .footer-socials a, .footer__bottom a, .back-to-top, .terminal-cue)::after {
     content: '';
     position: absolute;
     top: 50%;
@@ -2355,6 +2316,7 @@ html.travel-open { overflow: hidden; }
   }
   .footer__bottom a:not(.back-to-top) { display: inline-block; } /* the privacy link: a box of its own for that area */
   /* Room between neighbours, so no two areas overlap */
+  .topbar__ctrls,
   .footer-socials { gap: 10px; }
   .footer__actions { gap: 20px; }
 }

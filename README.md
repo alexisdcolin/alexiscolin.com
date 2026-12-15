@@ -31,7 +31,7 @@ Vanilla HTML / CSS / JavaScript — no framework, no build step.
 - **Fonts** — Space Mono for headings, labels and figures, Space Grotesk for body copy, both self-hosted
 - **Logo** — a dot-matrix A, inline in the header: the unlit dots are the page's background dots, the lit ones darken towards the apex and light up row by row on hover. `favicon.svg` is its 3×3 version, with a dark-mode palette
 - **Hero** — as tall as the screen under the top bar: name, title and city on three lines sized on the page's width (four on a phone, broken after « développeur »; Paris then Lyon roll through before the city lands), the pitch under it with its two key words marked, then the buttons (one row on a phone, the address as an envelope); with a mouse, a small chevron at its foot invites to scroll and leaves once the page does
-- **Navigation** — always-visible top bar whose pill slides to the active section; a bottom tab bar on phones
+- **Navigation** — always-visible top bar in plain text: its ground and edge come in with the first scroll, and a line slides along the edge to the section on screen; on phones the menu is the same bar docked at the bottom, the line on its upper edge
 - **Responsive** — mobile-first, tested down to 320px
 - **Skills** — category tiles rendered from `skills-data.js`, with proficiency meters and usage duration; clicking a skill highlights the roles that used it. Soft skills sit in their own tile, each backed by the experience that shows it
 - **Experience** — a timeline of work and studies drawn up to today, then one position at a time in tabs, the consulting assignments grouped under their firm, each position's key tools in their family's pill ("Data lake · DuckDB"); clicking a skill opens the first position that used it
